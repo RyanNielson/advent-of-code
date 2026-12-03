@@ -15,6 +15,24 @@ defmodule Day03 do
   end
 
   def part2(input) do
-    input
+    trees = for {position, "#"} <- Utils.grid(input), into: MapSet.new(), do: position
+
+    count =
+      for a <- trees,
+          b <- trees,
+          a != b,
+          {c, d} = corners(a, b),
+          c in trees and d in trees,
+          reduce: 0 do
+        count -> count + 1
+      end
+
+    div(count, 4)
+  end
+
+  defp corners({x1, y1}, {x2, y2}) do
+    {dx, dy} = {x2 - x1, y2 - y1}
+    # Rotating/getting other side is swapping difference and negating one.
+    {{x2 - dy, y2 + dx}, {x1 - dy, y1 + dx}}
   end
 end

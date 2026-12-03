@@ -19,7 +19,14 @@ defmodule Day03Test do
   end
 
   test "part2" do
-    # assert part2(input("day_03_example_1")) == 123
-    # assert part2(input("day_03")) == 456
+    assert part2(input("day_03_example_11")) == 1
+    assert part2(input("day_03_example_12")) == 1
+    assert part2(input("day_03_example_13")) == 1
+    assert part2(input("day_03_example_14")) == 1
+    assert part2(input("day_03_example_15")) == 6
+    assert part2(input("day_03_example_16")) == 6
+    assert part2(input("day_03_example_17")) == 5
+    assert part2(input("day_03_example_18")) == 196
+    assert part2(input("day_03")) == 1579
   end
 end
