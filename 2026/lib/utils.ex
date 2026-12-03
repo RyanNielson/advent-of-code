@@ -19,23 +19,23 @@ defmodule Utils do
   end
 
   @doc ~S"""
-  Parses a character grid into a map of `{row, col} => char`.
+  Parses a character grid into a map of `{x, y} => char`.
 
       iex> Utils.grid("ab\ncd")
       %{{0, 0} => "a", {0, 1} => "b", {1, 0} => "c", {1, 1} => "d"}
   """
   def grid(input) do
-    for {line, row} <- Enum.with_index(lines(input)),
-        {char, col} <- Enum.with_index(String.graphemes(line)),
+    for {line, y} <- Enum.with_index(lines(input)),
+        {char, x} <- Enum.with_index(String.graphemes(line)),
         into: %{},
-        do: {{row, col}, char}
+        do: {{x, y}, char}
   end
 
   @doc ~S"""
-  The 4 orthogonal neighbours of a `{row, col}` position.
+  The 4 orthogonal neighbours of a `{x, y}` position.
 
       iex> Utils.neighbours({1, 1})
       [{0, 1}, {2, 1}, {1, 0}, {1, 2}]
   """
-  def neighbours({r, c}), do: [{r - 1, c}, {r + 1, c}, {r, c - 1}, {r, c + 1}]
+  def neighbours({x, y}), do: [{x - 1, y}, {x + 1, y}, {x, y - 1}, {x, y + 1}]
 end

@@ -45,25 +45,20 @@ test/
 
 Tips:
 
-- `TestHelper.input/1` trims whitespace, so there's no trailing newline to deal with.
-  Use `input("day_03", false)` if leading or trailing whitespace matters.
-- Check `Utils` before writing parsing code: `Utils.ints/1` pulls every number
-  out of a string, and `Utils.grid/1` turns a character grid into a `{row, col}` map.
-- For a single line of characters, use `String.graphemes/1`, not `String.split(s, "")`.
-  The latter adds an empty string at each end.
-- To try things out interactively, run `iex -S mix`, then call
-  `Day03.part1(File.read!("test/input/day_03"))`. Run `recompile` after editing.
+- `TestHelper.input/1` trims whitespace, so there's no trailing newline to deal with. Use `input("day_03", false)` if leading or trailing whitespace matters.
+- Check `Utils` before writing parsing code: `Utils.ints/1` pulls every number out of a string, and `Utils.grid/1` turns a character grid into a `{row, col}` map.
+- For a single line of characters, use `String.graphemes/1`, not `String.split(s, "")`. The latter adds an empty string at each end.
 
 ## Running tests
 
-| Command | Runs |
-|---|---|
-| `mix test test/day_03_test.exs` | One day |
-| `mix test test/day_03_test.exs:10` | The single test on line 10 |
-| `mix test` | Every day, skipping tests tagged `:slow` |
-| `mix test --include slow` | Everything, including slow tests |
-| `mix test --failed` | Only the tests that failed last run |
-| `mix test test/utils_test.exs` | The `Utils` doctests |
+| Command                            | Runs                                     |
+| ---------------------------------- | ---------------------------------------- |
+| `mix test test/day_03_test.exs`    | One day                                  |
+| `mix test test/day_03_test.exs:10` | The single test on line 10               |
+| `mix test`                         | Every day, skipping tests tagged `:slow` |
+| `mix test --include slow`          | Everything, including slow tests         |
+| `mix test --failed`                | Only the tests that failed last run      |
+| `mix test test/utils_test.exs`     | The `Utils` doctests                     |
 
 ### Slow tests
 
