@@ -1,24 +1,17 @@
 defmodule Day03 do
   def part1(input) do
-    grid = input |> Utils.grid()
-    {{{min_x, _}, _}, {{max_x, _}, _}} = grid |> Enum.min_max_by(fn {{x, _}, _} -> x end)
-    {{{_, min_y}, _}, {{_, max_y}, _}} = grid |> Enum.min_max_by(fn {{_, y}, _} -> y end)
-    {min_x, max_x, min_y, max_y}
+    grid = Utils.grid(input)
+    {x_positions, y_positions} = grid |> Map.keys() |> Enum.unzip()
+    {max_x, max_y} = {Enum.max(x_positions), Enum.max(y_positions)}
+    trees = for {position, "#"} <- grid, into: MapSet.new(), do: position
 
-    tree_positions = grid |> Enum.filter(fn {_, c} -> c == "#" end) |> Enum.map(&elem(&1, 0))
-
-    tree_positions
-    |> Enum.map(fn {tree_x, tree_y} ->
-      {dx, dy} = {max_x - tree_x, max_y - tree_y}
-      min_d = min(dx, dy)
-
-      Enum.count(1..min_d//1, fn offset ->
-        Enum.member?(tree_positions, {tree_x + offset, tree_y}) and
-          Enum.member?(tree_positions, {tree_x, tree_y + offset}) and
-          Enum.member?(tree_positions, {tree_x + offset, tree_y + offset})
-      end)
-    end)
-    |> Enum.sum()
+    for {x, y} <- trees,
+        offset <- 1..min(max_x - x, max_y - y)//1,
+        {x + offset, y} in trees and {x, y + offset} in trees and
+          {x + offset, y + offset} in trees,
+        reduce: 0 do
+      count -> count + 1
+    end
   end
 
   def part2(input) do
