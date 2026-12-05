@@ -10,7 +10,7 @@ defmodule Day05Test do
   end
 
   test "part2" do
-    # assert part2(input("day_05_example_1")) == 35_332_647
-    # assert part2(input("day_05")) == 456
+    assert part2(input("day_05_example_1")) == 35_332_647
+    assert part2(input("day_05")) == 38_828_852
   end
 end
