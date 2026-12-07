@@ -22,7 +22,7 @@ defmodule Day06 do
     Stream.iterate(1, &(&1 + 1))
     |> Enum.reduce_while(graph, fn _n, acc ->
       to_remove =
-        Enum.filter(acc, fn {k, v} ->
+        Enum.filter(acc, fn {_k, v} ->
           MapSet.size(v) <= 2
         end)
         |> Enum.map(&elem(&1, 0))
